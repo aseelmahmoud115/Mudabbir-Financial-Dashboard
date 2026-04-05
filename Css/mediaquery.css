@@ -1,0 +1,154 @@
+@media screen and (min-width: 768px) {
+  .container,
+  .main-content,
+  .secondary-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.1fr 1fr 1fr;
+    grid-template-rows: 0.2fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 250px 1fr 1fr 1fr;
+    grid-template-rows: repeat(6, auto);
+    gap: 10px;
+    grid-auto-flow: row;
+    grid-template-areas:
+      "sidebar top-bar top-bar top-bar"
+      "sidebar summary-cards summary-cards summary-cards"
+      "sidebar recent-activities transactions-table transactions-table"
+      "sidebar monthly-bills transactions-table transactions-table"
+      "sidebar overview statistics payment-methods"
+      "sidebar overview account-summary payment-methods"
+      "sidebar overview . .";
+  }
+
+  /* **=================== Sidebar Section ===================** */
+  #sidebar {
+    grid-area: sidebar;
+    position: sticky;
+    top: 0;
+  }
+
+  /* **=================== Main Section ===================** */
+  .main-content {
+    #top-bar {
+      grid-area: top-bar;
+      margin-inline: 20px;
+      margin-top: -40px;
+      padding: 15px;
+
+      .user-profile {
+        h3 span {
+          display: block;
+        }
+      }
+    }
+
+    #summary-cards {
+      grid-area: summary-cards;
+      margin-top: -10px;
+
+      .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    #recent-activities {
+      grid-area: recent-activities;
+      padding-top: 2px;
+
+      .create-account,
+      .add-card {
+        padding: 2px 4px;
+      }
+    }
+
+    #transactions-table {
+      grid-area: transactions-table;
+      margin-top: 0px;
+      margin-right: -10px;
+    }
+
+    #monthly-bills {
+      grid-area: monthly-bills;
+      margin-top: 0px;
+      padding-top: 0;
+
+      .bill-top p {
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .cards {
+        .bill-card {
+          padding: 5px 18px;
+        }
+      }
+    }
+  }
+
+  /* **=================== Secondary Section ===================** */
+  .secondary-content {
+    margin-top: -50px;
+
+    #overview {
+      grid-area: overview;
+
+      .cards {
+        .main-card .budget-header .remaining-budget {
+          margin-top: 40px;
+          .amount,
+          .label {
+            font-size: 14px;
+          }
+        }
+
+        .overview-card {
+          .category-header {
+            .category-info {
+              margin-top: -40px;
+
+              .text {
+                .category-name,
+                .total-limit {
+                  font-size: 13px;
+                }
+              }
+            }
+
+            .spending-status {
+              margin-top: 40px;
+
+              .current-amount {
+                font-size: 12px;
+              }
+
+              .badge-remaining {
+                font-size: 10px;
+
+                &.remain-100 {
+                  font-size: 7.5px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    #statistics {
+      grid-area: statistics;
+      margin-right: -10px;
+    }
+
+    #account-summary {
+      grid-area: account-summary;
+      margin-right: -10px;
+      margin-top: 0px;
+    }
+
+    #payment-methods {
+      grid-area: payment-methods;
+      margin-left: 20px;
+      margin-right: -10px;
+    }
+  }
+}
